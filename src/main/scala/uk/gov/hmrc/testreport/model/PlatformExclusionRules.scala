@@ -42,6 +42,15 @@ object PlatformExclusionRules {
           """PlatUI to update play-frontend-hmrc to include updated Breadcrumb Component in govuk-frontend v5.4.1 - see <a href="https://github.com/alphagov/govuk-frontend/pull/4995" target="_blank">Update Breadcrumb component to improve screen reader accessibility #4995</a>"""
       )
 
+   object AxeCoreFileUpload
+      extends PlatformExclusionRule(
+        maybeHtmlRegex = Some(RegexPattern("""<button class="govuk-file-upload-button govuk-file-upload-button--empty" type="button".*>""")),
+        maybePathRegex = None,
+        reason =
+          """Axecore to update rule for file upload false postive - see <a href="https://github.com/dequelabs/axe-core/issues/5475" target="_blank">Rule label-content-name-mismatch fails when element is aria-labelledby its own ID #5475</a>"""
+      )
+  
+
   object AuthLoginStub
       extends PlatformExclusionRule(
         maybeHtmlRegex = None,
@@ -73,6 +82,7 @@ object PlatformExclusionRules {
     GovUkBackLink,
     GovUkSkipLink,
     AriaAttributesConditionalRevealRadios,
-    GovUkBreadcrumbs
+    GovUkBreadcrumbs,
+    AxeCoreFileUpload
   )
 }
